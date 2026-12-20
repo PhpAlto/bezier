@@ -4,12 +4,31 @@
   </a>
 </h1>
 
-Alto\Bezier is a precision PHP toolkit for evaluating, splitting, and measuring quadratic, cubic, quintic, and
-N-order Bézier curves using immutable value objects and a numerically stable De Casteljau core.
+ALTO Bezier evaluates, splits, and measures quadratic, cubic, quintic, and
+N-order Bézier curves with immutable value objects and a numerically stable
+De Casteljau implementation.
 
-## Usage
+<p align="center">
+  <a href="https://github.com/altophp/bezier"><img alt="PHP Version" src="https://img.shields.io/badge/PHP-8.3+-1e40af?logoColor=white&amp;labelColor=000"></a>
+  <a href="https://github.com/altophp/bezier/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/altophp/bezier/CI.yml?branch=main&amp;label=Tests&amp;logoColor=white&amp;logoSize=auto&amp;labelColor=000&amp;color=2563eb"></a>
+  <a href="https://packagist.org/packages/alto/bezier"><img alt="Packagist Version" src="https://img.shields.io/packagist/v/alto/bezier?label=Stable&amp;logoColor=white&amp;logoSize=auto&amp;labelColor=000&amp;color=4ba3f7"></a>
+  <a href="https://github.com/sponsors/smnandre"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/smnandre?logo=github-sponsors&amp;logoColor=4ba3f7&amp;logoSize=auto&amp;label=%20Sponsor&amp;labelColor=000&amp;color=2979ff"></a>
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/github/license/altophp/bezier?label=License&amp;logoColor=white&amp;logoSize=auto&amp;labelColor=000&amp;color=1e40af"></a>
+</p>
 
-### Create and inspect a cubic curve
+## Installation
+
+Install ALTO Bezier with Composer:
+
+```bash
+composer require alto/bezier
+```
+
+ALTO Bezier requires PHP 8.3 or later and has no other dependency.
+
+## Quick Start
+
+Create a cubic curve, then evaluate, split, and differentiate it:
 
 ```php
 use Alto\Bezier\CubicCurve;
@@ -27,7 +46,10 @@ $mid = $curve->pointAt(0.5);
 $heading = $curve->tangent(0.5);
 ```
 
-### Instantiate quadratic and N-order curves
+`$mid` is the point `(100, 60)`, `$left` and `$right` are two new
+`CubicCurve` instances, and `$heading` is the unit tangent at `t = 0.5`.
+
+## Other curve types
 
 ```php
 use Alto\Bezier\QuadraticCurve;
@@ -46,13 +68,17 @@ $wave = new NOrderCurve(...array_map(
 ));
 ```
 
-### Exporting control points to SVG
+## Export to SVG
+
+`toArray()` returns the control points as `[x, y]` pairs:
 
 ```php
 $path = sprintf(
-    'M %s C %s %s %s',
-    ...array_map(fn(Point $p) => $p->x.' '.$p->y, $curve->toArray())
+    'M %s C %s, %s, %s',
+    ...array_map(fn (array $point): string => implode(' ', $point), $curve->toArray())
 );
+
+// M 0 0 C 40 160, 160 -40, 200 120
 ```
 
 ## Features
@@ -65,12 +91,6 @@ $path = sprintf(
 - Intersection detection between any two curves
 - Bounding boxes and evenly spaced point generators for export to SVG, canvas, or WebGL
 - Immutable, readonly classes with no external dependencies
-
-## Installation
-
-```bash
-composer require alto/bezier
-```
 
 ## Advanced
 
